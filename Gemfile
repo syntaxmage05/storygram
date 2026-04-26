@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
@@ -18,9 +16,9 @@ gem "puma", ">= 5.0"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
+gem "solid_cable"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -47,9 +45,13 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem "rspec-rails"
+  gem 'rspec-rails'
   # gem 'rails-controller-testing'
-  gem "capybara"
+  gem 'capybara'
+  gem 'simplecov', require: false
   gem "factory_bot_rails"
-  gem "simplecov", require: false
 end
+
+gem "devise"
+gem "devise-jwt"
+gem "jsonapi-serializer"
