@@ -10,6 +10,11 @@ class User < ApplicationRecord
 
   self.skip_session_storage = [:http_auth, :params_auth]
 
+  enum :role, {
+    user: "user",
+    admin: "admin"
+  }
+
   validates :first_name, :last_name, :bio, presence: true
   validates :username, presence: true, uniqueness: true
 
