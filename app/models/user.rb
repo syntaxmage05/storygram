@@ -15,6 +15,8 @@ class User < ApplicationRecord
     admin: "admin"
   }
 
+  has_many :posts, dependent: :destroy
+
   validates :first_name, :last_name, :bio, presence: true
   validates :username, presence: true, uniqueness: true
 
