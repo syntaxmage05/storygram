@@ -16,6 +16,7 @@ class User < ApplicationRecord
   }
 
   has_many :posts, dependent: :destroy
+  has_many :comments
 
   validates :first_name, :last_name, :bio, presence: true
   validates :username, presence: true, uniqueness: true
